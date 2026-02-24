@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.scene.shape.Line?>
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import io.github.palexdev.materialfx.controls.MFXComboBox?>
+<?import io.github.palexdev.materialfx.controls.legacy.MFXLegacyListView?>
+<?import io.github.palexdev.materialfx.controls.MFXTableView?>
+<?import io.github.palexdev.materialfx.controls.MFXPaginatedTableView?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import io.github.palexdev.materialfx.controls.MFXDatePicker?>
+<AnchorPane style="-fx-background-color: linear-gradient(to bottom right, #C2B280, #DECAB7);" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="app.haarmonika.HelloController" stylesheets="@Style/Styles.css" prefHeight="700.0" prefWidth="1200.0">
+    <children>
+        <MFXTableView layoutY="150" layoutX="125" prefHeight="500" prefWidth="800" style="-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 18, 0.25, 0, 6);"/>
+        <Label alignment="CENTER" layoutX="550.0" layoutY="50.0" prefHeight="50.0" prefWidth="300.0" styleClass="title" text="Tidsbestillinger" />
+        <MFXButton layoutX="125" layoutY="100" prefHeight="50" prefWidth="175" styleClass="ghost" text="    Opret bestilling" style="-fx-border-radius: 0">
+            <graphic>
+                <FontIcon iconLiteral="far-calendar-plus" iconSize="22" iconColor="white"/>
+            </graphic>
+        </MFXButton>
+        <MFXDatePicker />
+    </children>
+</AnchorPane>
