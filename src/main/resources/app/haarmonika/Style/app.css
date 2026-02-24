@@ -1,0 +1,69 @@
+.page {
+    -fx-padding: 18;
+}
+
+.topbar {
+    -fx-padding: 10 12;
+}
+
+.page-title {
+    -fx-font-size: 26;
+    -fx-font-weight: 800;
+}
+
+.card {
+    -fx-background-radius: 16;
+    -fx-padding: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 20, 0.15, 0, 8);
+}
+
+.calendar-card {
+    -fx-min-width: 360;
+    -fx-max-width: 420;
+}
+
+.section-title {
+    -fx-font-size: 16;
+    -fx-font-weight: 800;
+}
+
+.muted {
+    -fx-opacity: 0.8;
+}
+
+.weekday {
+    -fx-opacity: 0.85;
+    -fx-font-weight: 700;
+    -fx-padding: 6 0;
+}
+
+/* Day cells (MFXButton) */
+.day-cell {
+    -fx-min-width: 44;
+    -fx-min-height: 38;
+    -fx-background-radius: 10;
+}
+
+/* selected day */
+.day-cell.selected {
+    -fx-background-color: rgba(94,129,172,0.45);
+}
+
+/* today outline */
+.day-cell.today {
+    -fx-border-color: rgba(236,239,244,0.65);
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+}
+
+/* appointment indicator (simple visual hint) */
+.day-cell.has-appt {
+    -fx-underline: true;
+}
+
+/* Empty cell */
+.day-empty {
+    -fx-min-width: 44;
+    -fx-min-height: 38;
+    -fx-opacity: 0.15;
+}

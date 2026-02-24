@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="900" prefWidth="1200.0" style="-fx-background-color: linear-gradient(to bottom right, #C2B280, #DECAB7);" stylesheets="@Style/Styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Label alignment="CENTER" layoutX="450.0" layoutY="134.0" prefHeight="50.0" prefWidth="300.0" styleClass="title" text="Hår'monika" />
+       <MFXTextField floatingText="Username" layoutX="475" layoutY="300" prefHeight="50" prefWidth="250" styleClass="mfx-text-field" />
+       <MFXPasswordField floatingText="Password" layoutX="475" layoutY="390" prefHeight="50" prefWidth="250" styleClass="mfx-text-field" />
+       <MFXButton layoutX="475" layoutY="500" prefHeight="50" prefWidth="120" styleClass="ghost" text="Login" />
+       <MFXButton layoutX="605" layoutY="500" prefHeight="50" prefWidth="120" styleClass="ghost" text="Sign up" />
+       <Line endX="775" endY="190" startX="425" startY="190" stroke="white" />
+      <Label layoutX="500.0" layoutY="198.0" text="Administrator Panel · Login" styleClass="label-small" />
+   </children>
+</AnchorPane>

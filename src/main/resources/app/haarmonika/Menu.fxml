@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import org.kordamp.ikonli.javafx.*?>
+
+<?import javafx.scene.paint.Color?>
+<AnchorPane prefHeight="700" styleClass="ghost" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.haarmonika.TopMenuController">
+    <Label layoutX="10" layoutY="50">
+        <graphic>
+            <FontIcon iconLiteral="far-user" iconSize="30" />
+        </graphic>
+    </Label>
+    <Label layoutX="50" layoutY="50" styleClass="label-small" text="Jonas" />
+    <VBox layoutY="100" prefHeight="600" prefWidth="250" spacing="10" styleClass="ghost">
+        <children>
+            <MFXButton maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goHome" prefHeight="75.0" styleClass="ghost" text="Home" VBox.vgrow="ALWAYS" />
+            <MFXButton maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goEarnings" prefHeight="75.0" styleClass="ghost" text="Earnings" VBox.Vgrow="ALWAYS" />
+            <MFXButton maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goSettings" prefHeight="75.0" styleClass="ghost" text="Settings" VBox.Vgrow="ALWAYS" />
+        </children>
+    </VBox>
+   <Line startX="260.0" endX="260" startY="25" endY="675" style="-fx-stroke: rgba(216, 222, 233, 0.35)"/>
+</AnchorPane>

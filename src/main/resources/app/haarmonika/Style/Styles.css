@@ -1,0 +1,67 @@
+@font-face {
+    -fx-font-family: "Louis George Cafe";
+    src: url(../Fonts/Louis_George_Cafe.ttf);
+}
+
+.title {
+    -fx-font-family: "Louis George Cafe";
+    -fx-font-size: 42;
+    -fx-text-fill: rgba(255, 255, 255, 1);
+}
+.label-small {
+    -fx-font-family: "Louis George Cafe";
+    -fx-font-size: 16;
+    -fx-text-fill: rgba(255, 255, 255, 1);
+}
+
+/* Base MaterialFX button node */
+.mfx-button {
+    -fx-background-radius: 10;
+    -fx-padding: 10 14;
+    -fx-font-weight: 700;
+
+    /* MaterialFX-specific styleable properties */
+    -mfx-button-type: RAISED;     /* or FLAT */
+    -mfx-depth-level: LEVEL3;    /* shadow intensity */
+}
+
+/* Your variants (you apply these via styleClass) */
+.mfx-button.primary {
+    -fx-background-color: #5e81ac;
+    -fx-text-fill: white;
+}
+
+.mfx-button.danger {
+    -fx-background-color: #bf616a;
+    -fx-text-fill: white;
+}
+
+.mfx-button.ghost {
+    -mfx-button-type: FLAT;
+    -fx-background-color: transparent;
+    -fx-text-fill: rgba(255, 255, 255, 1);
+    -fx-border-color: rgba(255, 255, 255, 1);
+    -fx-border-radius: 2;
+    -fx-border-width: 1;
+}
+
+.mfx-text-field {
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 10 12;
+    -fx-border-color: rgba(255, 255, 255, 1);
+    -fx-text-fill: rgba(255, 255, 255, 1);
+}
+
+/* Floating label inside MaterialFX text field */
+.mfx-text-field .floating-text {
+    -fx-font-weight: 700;
+    -fx-opacity: 0.85;
+    -fx-text-fill: rgba(255, 255, 255, 1);
+}
+
+/* If you need to target the internal TextField node */
+.mfx-text-field .text-field {
+    -fx-background-color: transparent;
+}
+
