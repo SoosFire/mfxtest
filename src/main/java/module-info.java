@@ -6,6 +6,8 @@ module app.haarmonika {
     requires atlantafx.base;
     requires VirtualizedFX;
     requires MaterialFX;
+    requires javafx.base;
+    requires org.kordamp.ikonli.core;
 
     opens app.haarmonika to javafx.fxml;
     exports app.haarmonika;

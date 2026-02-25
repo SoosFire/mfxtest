@@ -14,18 +14,18 @@
     -fx-text-fill: rgba(255, 255, 255, 1);
 }
 
-/* Base MaterialFX button node */
+
 .mfx-button {
     -fx-background-radius: 10;
     -fx-padding: 10 14;
     -fx-font-weight: 700;
 
-    /* MaterialFX-specific styleable properties */
-    -mfx-button-type: RAISED;     /* or FLAT */
-    -mfx-depth-level: LEVEL3;    /* shadow intensity */
+
+    -mfx-button-type: RAISED;
+    -mfx-depth-level: LEVEL3;
 }
 
-/* Your variants (you apply these via styleClass) */
+
 .mfx-button.primary {
     -fx-background-color: #5e81ac;
     -fx-text-fill: white;
@@ -53,15 +53,230 @@
     -fx-text-fill: rgba(255, 255, 255, 1);
 }
 
-/* Floating label inside MaterialFX text field */
+
 .mfx-text-field .floating-text {
     -fx-font-weight: 700;
     -fx-opacity: 0.85;
     -fx-text-fill: rgba(255, 255, 255, 1);
 }
 
-/* If you need to target the internal TextField node */
+
 .mfx-text-field .text-field {
     -fx-background-color: transparent;
+}
+
+
+
+.appointments-table {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: rgba(0,0,0,0.08);
+    -fx-border-width: 1;
+    -fx-padding: 10;
+}
+
+
+.appointments-table .column-header-background {
+    -fx-background-color: #F4EFE6;
+    -fx-background-radius: 14 14 0 0;
+    -fx-min-height: 48px;
+    -fx-pref-height: 48px;
+    -fx-max-height: 48px;
+    -fx-padding: 6 10 6 10;
+}
+
+.appointments-table .column-header,
+.appointments-table .filler,
+.appointments-table .mfx-table-column {
+    -fx-background-color: transparent;
+    -fx-min-height: 48px;
+    -fx-pref-height: 48px;
+    -fx-max-height: 48px;
+    -fx-alignment: center-left;
+}
+
+.appointments-table .column-header .label,
+.appointments-table .mfx-table-column .label {
+    -fx-text-fill: #2C241C;
+    -fx-font-size: 14px;
+    -fx-font-weight: 700;
+}
+
+.appointments-table .table-row-cell {
+    -fx-background-color: transparent;
+    -fx-cell-size: 56px;
+}
+
+.appointments-table .table-cell {
+    -fx-text-fill: #2C241C;
+    -fx-font-size: 13px;
+    -fx-padding: 0 12;
+    -fx-border-color: transparent transparent rgba(0,0,0,0.06) transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+
+.appointments-table .table-row-cell:odd .table-cell {
+    -fx-background-color: rgba(0,0,0,0.02);
+}
+.appointments-table .table-row-cell:even .table-cell {
+    -fx-background-color: transparent;
+}
+
+
+.appointments-table .table-row-cell:hover .table-cell {
+    -fx-background-color: rgba(194,178,128,0.18);
+}
+.appointments-table .table-row-cell:selected .table-cell {
+    -fx-background-color: rgba(194,178,128,0.35);
+    -fx-text-fill: #1F1A14;
+}
+
+.appointments-table .mfx-table-view {
+    -fx-background-color: transparent;
+}
+
+.appointments-table .mfx-table-row,
+.appointments-table .mfx-table-row-cell,
+.appointments-table .mfx-table-row-cell .label {
+    -fx-text-fill: #2C241C;
+}
+
+.appointments-table .mfx-table-row-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-border-color: transparent transparent rgba(0,0,0,0.06) transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-min-height: 56px;
+    -fx-pref-height: 56px;
+    -fx-max-height: 56px;
+}
+
+.appointments-table .mfx-table-row {
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-min-height: 56px;
+    -fx-pref-height: 56px;
+    -fx-max-height: 56px;
+}
+
+.appointments-table .mfx-table-row:odd {
+    -fx-background-color: rgba(0,0,0,0.02);
+}
+.appointments-table .mfx-table-row:even {
+    -fx-background-color: transparent;
+}
+
+.appointments-table .mfx-table-row:hover {
+    -fx-background-color: rgba(194,178,128,0.18);
+}
+.appointments-table .mfx-table-row:selected {
+    -fx-background-color: rgba(194,178,128,0.35);
+}
+
+
+.appointments-table .mfx-table-row-cell:selected {
+    -fx-background-color: rgba(194,178,128,0.35);
+}
+
+
+.appointments-table .mfx-table-column {
+    -fx-padding: 0 12;
+    -fx-alignment: center-left;
+}
+.appointments-table .mfx-table-column .label {
+    -fx-text-fill: #2C241C;
+    -fx-font-weight: 700;
+}
+
+
+.appointments-table .pagination,
+.appointments-table .mfx-pagination {
+    -fx-background-color: transparent;
+    -fx-padding: 10 0 0 0;
+}
+
+.appointments-table .pagination .control-box {
+    -fx-background-color: transparent;
+}
+
+.appointments-table .pagination .button,
+.appointments-table .mfx-icon-button,
+.appointments-table .mfx-button {
+    -fx-background-color: rgba(255,255,255,0.75);
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-border-color: rgba(0,0,0,0.10);
+    -fx-border-width: 1;
+}
+
+.appointments-table .pagination .button:hover,
+.appointments-table .mfx-icon-button:hover,
+.appointments-table .mfx-button:hover {
+    -fx-background-color: rgba(194,178,128,0.20);
+}
+
+
+.appointments-table .scroll-bar:vertical,
+.appointments-table .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+.appointments-table .scroll-bar .track {
+    -fx-background-color: rgba(0,0,0,0.05);
+    -fx-background-radius: 999;
+}
+.appointments-table .scroll-bar .thumb {
+    -fx-background-color: rgba(0,0,0,0.20);
+    -fx-background-radius: 999;
+}
+.appointments-table .scroll-bar .thumb:hover {
+    -fx-background-color: rgba(0,0,0,0.28);
+}
+
+.table-action-btn {
+    -fx-padding: 0;
+    -fx-background-radius: 8;
+    -fx-min-width: 28;
+    -fx-pref-width: 28;
+    -fx-max-width: 28;
+    -fx-min-height: 28;
+    -fx-pref-height: 28;
+    -fx-max-height: 28;
+}
+
+.mfx-table-row .appt-text-cell .label {
+    -fx-alignment: center-left;
+    -fx-translate-y: 0;
+    -fx-padding: 0 12;
+}
+
+/* REAL row height (this affects the selection highlight too) */
+.mfx-table-view .virtual-flow .mfx-table-row {
+    -fx-min-height: 56px;
+    -fx-pref-height: 56px;
+    -fx-max-height: 56px;
+    -fx-alignment: center-left;
+}
+
+/* Each cell in the row also matches the row height */
+.mfx-table-view .virtual-flow .mfx-table-row .mfx-table-row-cell {
+    -fx-min-height: 56px;
+    -fx-pref-height: 56px;
+    -fx-max-height: 56px;
+    -fx-alignment: center-left;
+}
+
+/* Now we can safely give the text breathing room WITHOUT shifting it out of the row */
+.mfx-table-view .virtual-flow .mfx-table-row .mfx-table-row-cell .label {
+    -fx-translate-y: 0;            /* IMPORTANT */
+    -fx-padding: 0 12 0 12;        /* left/right */
+    -fx-alignment: center-left;    /* vertical center */
+}
+
+.appointments-table .mfx-table-row-cell .label {
+    -fx-font-size: 13px;
+    -fx-font-weight: 400;
+    -fx-text-fill: #ff0000;
 }
 

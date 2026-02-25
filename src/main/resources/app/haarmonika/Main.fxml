@@ -5,14 +5,15 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="900" prefWidth="1200.0" style="-fx-background-color: linear-gradient(to bottom right, #C2B280, #DECAB7);" stylesheets="@Style/Styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080" prefWidth="1920" style="-fx-background-color: linear-gradient(to bottom right, #C2B280, #DECAB7);" stylesheets="@Style/Styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.haarmonika.HelloController">
    <children>
-      <Label alignment="CENTER" layoutX="450.0" layoutY="134.0" prefHeight="50.0" prefWidth="300.0" styleClass="title" text="Hår'monika" />
-       <MFXTextField floatingText="Username" layoutX="475" layoutY="300" prefHeight="50" prefWidth="250" styleClass="mfx-text-field" />
-       <MFXPasswordField floatingText="Password" layoutX="475" layoutY="390" prefHeight="50" prefWidth="250" styleClass="mfx-text-field" />
-       <MFXButton layoutX="475" layoutY="500" prefHeight="50" prefWidth="120" styleClass="ghost" text="Login" />
-       <MFXButton layoutX="605" layoutY="500" prefHeight="50" prefWidth="120" styleClass="ghost" text="Sign up" />
-       <Line endX="775" endY="190" startX="425" startY="190" stroke="white" />
-      <Label layoutX="500.0" layoutY="198.0" text="Administrator Panel · Login" styleClass="label-small" />
+      <Label alignment="CENTER" layoutX="810.0" layoutY="280.0" prefHeight="50.0" prefWidth="300.0" styleClass="title" text="Hårmoni'ka" />
+      <Line layoutX="785.0" layoutY="340.0" endX="350.0" endY="0.0" startX="0.0" startY="0.0" stroke="white" />
+      <Label alignment="CENTER" layoutX="810.0" layoutY="355.0" prefWidth="300.0" styleClass="label-small" text="Administrator Panel · Login" />
+      <MFXTextField AnchorPane.leftAnchor="810" floatingText="Username" layoutY="550.0" prefHeight="70.0" prefWidth="300.0" styleClass="mfx-text-field" />
+      <MFXPasswordField AnchorPane.leftAnchor="810" floatingText="Password" layoutY="640.0" prefHeight="70.0" prefWidth="300.0" styleClass="mfx-text-field" />
+      <MFXButton layoutX="810.0" layoutY="730.0" prefHeight="50.0" prefWidth="135.0" styleClass="ghost" text="Login" />
+      <MFXButton layoutX="975.0" layoutY="730.0" prefHeight="50.0" prefWidth="135.0" styleClass="ghost" text="Sign up" />
+      <MFXButton AnchorPane.rightAnchor="10" AnchorPane.topAnchor="10" prefHeight="50" prefWidth="150" styleClass="ghost" text="Exit" />
    </children>
 </AnchorPane>
