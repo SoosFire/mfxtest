@@ -8,16 +8,26 @@ import io.github.palexdev.materialfx.controls.cell.MFXTableRowCell;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import javafx.stage.Popup;
+import javafx.stage.Stage;
+import javafx.stage.Window;
 import org.kordamp.ikonli.Ikon;
 import org.kordamp.ikonli.javafx.FontIcon;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Comparator;
@@ -40,11 +50,36 @@ public class HelloController {
     private MFXTableColumn<AppointmentRow> inspectCol;
     private MFXTableColumn<AppointmentRow> deleteCol;
 
-    private static final double ROW_H = 56;
+    private static final double ROW_H = 52;
     private static final double ACTION_BTN = 28;
+
+    // NEW
+
+    @FXML private AnchorPane mainPane;
+    @FXML private StackPane overlay;
+    @FXML private AnchorPane popup;
+
+    @FXML private TextField nameField;
+    @FXML private TextField emailField;
+
+    //
+
 
     public void initialize () {
         createActiveTableView();
+        createHistoryTableView();
+
+        // NEW
+        overlay.addEventFilter(MouseEvent.MOUSE_CLICKED, e -> {
+            if (e.getTarget() == overlay) closePopup();
+        });
+
+        overlay.setOnKeyPressed(e -> {
+            switch (e.getCode()) {
+                case ESCAPE -> closePopup();
+            }
+        });
+        overlay.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
     }
 
     private static <T> MFXTableRowCell<T, String> fixedTextCell(java.util.function.Function<T, String> extractor) {
@@ -128,10 +163,10 @@ public class HelloController {
         serviceCol.setRowCellFactory(r -> fixedTextCell(AppointmentRow::service));
         employeeCol.setRowCellFactory(r -> fixedTextCell(AppointmentRow::employee));
 
-        timeCol.setPrefWidth(100);
-        customerCol.setPrefWidth(150);
-        serviceCol.setPrefWidth(150);
-        employeeCol.setPrefWidth(150);
+        timeCol.setPrefWidth(150);
+        customerCol.setPrefWidth(225);
+        serviceCol.setPrefWidth(225);
+        employeeCol.setPrefWidth(300);
 
         active_AppointmentsTable.getTableColumns().setAll(timeCol, customerCol, serviceCol, employeeCol, inspectCol, deleteCol);
 
@@ -154,9 +189,58 @@ public class HelloController {
         ));
 
 
-        active_AppointmentsTable.setRowsPerPage(10);
+        active_AppointmentsTable.setRowsPerPage(5);
     }
 
+    private void createHistoryTableView () {
+        var fmt = DateTimeFormatter.ofPattern("dd-MM HH:mm");
+
+        timeCol = new MFXTableColumn<>("Tid", true, Comparator.comparing(AppointmentRow::start));
+        customerCol = new MFXTableColumn<>("Kunde", true, Comparator.comparing(AppointmentRow::customer));
+        serviceCol = new MFXTableColumn<>("Behandling", true, Comparator.comparing(AppointmentRow::service));
+        employeeCol = new MFXTableColumn<>("Medarbejder", true, Comparator.comparing(AppointmentRow::employee));
+        inspectCol = new MFXTableColumn<>("Inspect", false, null);
+
+        inspectCol.setRowCellFactory(row -> centeredActionCell("far-address-card"));
+
+        inspectCol.setMinWidth(60); inspectCol.setPrefWidth(60); inspectCol.setMaxWidth(60);
+
+        history_AppointmentsTable.autosizeColumnsOnInitialization();
+        history_AppointmentsTable.setTableRowFactory(item -> sizedRow(history_AppointmentsTable, item));
+
+        timeCol.setRowCellFactory(r -> fixedTextCell(a -> a.start().format(fmt)));
+        customerCol.setRowCellFactory(r -> fixedTextCell(AppointmentRow::customer));
+        serviceCol.setRowCellFactory(r -> fixedTextCell(AppointmentRow::service));
+        employeeCol.setRowCellFactory(r -> fixedTextCell(AppointmentRow::employee));
+
+        timeCol.setPrefWidth(150);
+        customerCol.setPrefWidth(225);
+        serviceCol.setPrefWidth(225);
+        employeeCol.setPrefWidth(300);
+
+        history_AppointmentsTable.getTableColumns().setAll(timeCol, customerCol, serviceCol, employeeCol, inspectCol);
+
+        history_AppointmentsTable.setItems(FXCollections.observableArrayList(
+                new AppointmentRow("Mette", "Klip", "Monika",LocalDateTime.now().plusHours(1)),
+                new AppointmentRow("Jonas", "Farve", "Emma", LocalDateTime.now().plusHours(2)),
+                new AppointmentRow("Ali", "Skæg", "Sara", LocalDateTime.now().plusDays(1)),
+                new AppointmentRow("Ali", "Skæg", "Sara", LocalDateTime.now().plusDays(1)),
+                new AppointmentRow("Ali", "Skæg", "Sara", LocalDateTime.now().plusDays(1)),
+                new AppointmentRow("Ali", "Skæg", "Sara", LocalDateTime.now().plusDays(1)),
+                new AppointmentRow("Ali", "Skæg", "Sara", LocalDateTime.now().plusDays(1)),
+                new AppointmentRow("Ali", "Skæg", "Sara", LocalDateTime.now().plusDays(1)),
+                new AppointmentRow("Ali", "Skæg", "Sara", LocalDateTime.now().plusDays(1)),
+                new AppointmentRow("Ali", "Skæg", "Sara", LocalDateTime.now().plusDays(1)),
+                new AppointmentRow("Ali", "Skæg", "Sara", LocalDateTime.now().plusDays(1)),
+                new AppointmentRow("Ali", "Skæg", "Sara", LocalDateTime.now().plusDays(1)),
+                new AppointmentRow("Ali", "Skæg", "Sara", LocalDateTime.now().plusDays(1)),
+                new AppointmentRow("Ali", "Skæg", "Sara", LocalDateTime.now().plusDays(1))
+
+        ));
+
+
+        history_AppointmentsTable.setRowsPerPage(5);
+    }
     private MFXTableRow<AppointmentRow> sizedRow(MFXPaginatedTableView<AppointmentRow> table, AppointmentRow item) {
         var row = new MFXTableRow<>(table, item);
         row.setMinHeight(ROW_H);
@@ -165,32 +249,32 @@ public class HelloController {
         return row;
     }
 
-    ///  HISTORY OF BOOKING - TABLEVIEW
-    private void createHistoryTableView () {
-        var fmt = DateTimeFormatter.ofPattern("dd-MM HH:mm");
 
-        timeCol = new MFXTableColumn<>("Tid", true, Comparator.comparing(AppointmentRow::start));
-        customerCol = new MFXTableColumn<>("Kunde", true, Comparator.comparing(AppointmentRow::customer));
-        serviceCol = new MFXTableColumn<>("Behandling", true, Comparator.comparing(AppointmentRow::service));
-        employeeCol = new MFXTableColumn<>("Medarbejder", true, Comparator.comparing(AppointmentRow::employee));
+    // NEW
 
-        timeCol.setRowCellFactory(r -> new MFXTableRowCell<>(a -> a.start().format(fmt)));
-        customerCol.setRowCellFactory(r -> new MFXTableRowCell<>(AppointmentRow::customer));
-        serviceCol.setRowCellFactory(r -> new MFXTableRowCell<>(AppointmentRow::service));
-        employeeCol.setRowCellFactory(r -> new MFXTableRowCell<>(AppointmentRow::employee));
+    @FXML
+    private void openPopup() {
+        overlay.setManaged(true);
+        overlay.setVisible(true);
 
-        history_AppointmentsTable.getTableColumns().setAll(timeCol, customerCol, serviceCol, employeeCol);
-        history_AppointmentsTable.setTableRowFactory(item -> sizedRow(history_AppointmentsTable, item));
+        mainPane.setDisable(true);
 
-        history_AppointmentsTable.setItems(FXCollections.observableArrayList(
-                /*
-                new AppointmentRow(name,treatment, hairdresser, time);
-                */
-        ));
-
-        history_AppointmentsTable.setRowsPerPage(18);
-
+        nameField.requestFocus();
     }
 
-}
+    @FXML
+    private void closePopup() {
+        overlay.setVisible(false);
+        overlay.setManaged(false);
 
+        mainPane.setDisable(false);
+    }
+
+    @FXML
+    private void savePopup() {
+
+        // TODO: POPUP_LOGIC: BOOKING
+
+        closePopup();
+    }
+}

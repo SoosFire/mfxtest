@@ -16,7 +16,6 @@ public class Main extends Application {
         Scene scene = new Scene(fxmlLoader.load(), 1920, 1080);
         stage.setTitle("Hello!");
         stage.setScene(scene);
-        stage.setResizable(false);
         stage.setFullScreen(true);
         stage.show();
     }

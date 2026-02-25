@@ -171,9 +171,6 @@
 .appointments-table .mfx-table-row:hover {
     -fx-background-color: rgba(194,178,128,0.18);
 }
-.appointments-table .mfx-table-row:selected {
-    -fx-background-color: rgba(194,178,128,0.35);
-}
 
 
 .appointments-table .mfx-table-row-cell:selected {
@@ -251,7 +248,6 @@
     -fx-padding: 0 12;
 }
 
-/* REAL row height (this affects the selection highlight too) */
 .mfx-table-view .virtual-flow .mfx-table-row {
     -fx-min-height: 56px;
     -fx-pref-height: 56px;
@@ -259,7 +255,6 @@
     -fx-alignment: center-left;
 }
 
-/* Each cell in the row also matches the row height */
 .mfx-table-view .virtual-flow .mfx-table-row .mfx-table-row-cell {
     -fx-min-height: 56px;
     -fx-pref-height: 56px;
@@ -267,16 +262,9 @@
     -fx-alignment: center-left;
 }
 
-/* Now we can safely give the text breathing room WITHOUT shifting it out of the row */
 .mfx-table-view .virtual-flow .mfx-table-row .mfx-table-row-cell .label {
-    -fx-translate-y: 0;            /* IMPORTANT */
-    -fx-padding: 0 12 0 12;        /* left/right */
-    -fx-alignment: center-left;    /* vertical center */
-}
-
-.appointments-table .mfx-table-row-cell .label {
-    -fx-font-size: 13px;
-    -fx-font-weight: 400;
-    -fx-text-fill: #ff0000;
+    -fx-translate-y: 0;
+    -fx-padding: 0 12 0 12;
+    -fx-alignment: center-left;
 }
 
